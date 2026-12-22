@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vehicle Equipment Check</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a5bd7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="בדיקת ציוד">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a66;--ln:#e2e0d9;--ok:#1f8a4c;--okbg:#e4f4ea;--bad:#c4321f;--badbg:#fbe7e3;--ac:#2a5bd7;--warn:#9a6a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151514;--card:#201f1e;--tx:#efeee9;--mut:#a09f99;--ln:#35332f;--ok:#4cc27d;--okbg:#17301f;--bad:#ff7a66;--badbg:#3a1d18;--ac:#7da2ff;--warn:#e0b04a}}
+:root[data-theme="dark"]{--bg:#151514;--card:#201f1e;--tx:#efeee9;--mut:#a09f99;--ln:#35332f;--ok:#4cc27d;--okbg:#17301f;--bad:#ff7a66;--badbg:#3a1d18;--ac:#7da2ff;--warn:#e0b04a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Roboto,Arial,sans-serif;padding-bottom:96px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--ln);z-index:5}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.top small{color:var(--mut);display:block}.top h1{font-size:20px;margin:2px 0 6px}
+.bar{height:6px;background:var(--ln);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:12px;margin:8px 12px;padding:10px 12px}
+.row.s1{background:var(--okbg);border-color:var(--ok)}.row.s2{background:var(--badbg);border-color:var(--bad)}
+.nm{flex:1;font-size:18px}.tag{display:inline-block;font-size:12px;color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:0 6px;margin:0 4px}
+.b{width:52px;height:52px;border-radius:12px;border:2px solid var(--ln);background:transparent;color:var(--mut);font-size:26px;cursor:pointer}
+.b.y.on{background:var(--ok);border-color:var(--ok);color:#fff}.b.n.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--ln)}
+button.p{flex:1;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:16px;cursor:pointer}
+button.p.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.loc{margin:16px 14px 4px;font-weight:700;color:var(--mut);text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+.st{display:flex;justify-content:space-between;gap:8px;width:calc(100% - 24px);margin:6px 12px;text-align:start;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;color:var(--tx);font-size:17px;cursor:pointer}
+.st em{font-style:normal;color:var(--mut);white-space:nowrap}.st.done em{color:var(--ok)}
+.sum{margin:10px 14px;display:flex;gap:8px}.sum div{flex:1;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}.sum b{display:block;font-size:24px}
+.miss{margin:8px 14px;padding:10px 12px;background:var(--badbg);border:1px solid var(--bad);border-radius:12px}.miss h3{margin:0 0 4px;font-size:15px}
+.acts{display:flex;gap:8px;margin:12px}.acts .p{height:44px}
+.link{background:none;border:0;color:var(--ac);font-size:15px;cursor:pointer;padding:4px 0}
+
+.bt{display:flex;align-items:center;gap:10px;width:calc(100% - 48px);margin:-4px 12px 8px;margin-inline-start:36px;padding:10px 12px;border:1px dashed var(--warn);border-radius:10px;background:transparent;color:var(--warn);font-size:16px;cursor:pointer;text-align:start}.bt.on{border-style:solid;border-color:var(--ok);color:var(--ok);background:var(--okbg)}.bx{width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.sh{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.sb{margin-top:8px}
+.hit{display:flex;gap:10px;align-items:flex-start;width:calc(100% - 24px);margin:6px 12px;text-align:start;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;color:var(--tx);font:inherit;cursor:pointer}
+.hit .hn{font-size:17px}.hit .hs{color:var(--mut);font-size:13px;display:block;margin-top:2px}.hit b{font-size:22px}
+.dym{margin:10px 14px;color:var(--mut)}.dym .link{font-size:16px;font-weight:700}
+.flash{outline:3px solid var(--ac);animation:fo 2.5s forwards}@keyframes fo{0%,55%{outline-color:var(--ac)}100%{outline-color:transparent}}
+.mb,.ob{display:inline-block;white-space:nowrap;font-weight:700;margin-inline-end:10px}.mb{color:var(--bad)}.ob{color:var(--ok)}.st em{white-space:normal;text-align:end}.nav .p.sm{flex:0 0 56px}button.p:disabled{opacity:.35}
+select,input,textarea{width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+select{margin:6px 0}textarea{min-height:90px}
+.fm{margin:10px 14px}.fm label{display:block;margin:12px 0 4px;color:var(--mut);font-size:14px}
+#pad{width:100%;height:160px;background:#fff;border:1px solid var(--ln);border-radius:10px;touch-action:none;display:block}
+.doc{background:#fff;color:#111;margin:12px;padding:18px;border-radius:12px;border:1px solid var(--ln)}
+.doc h2{margin:0 0 10px;font-size:22px}.doc table{width:100%;border-collapse:collapse;margin:8px 0}.doc td{padding:4px 0;vertical-align:top}.doc td:first-child{color:#555;width:38%}
+.doc h3{font-size:16px;margin:16px 0 4px;border-bottom:1px solid #ccc;padding-bottom:2px}.doc .it{padding:2px 0}.doc img{height:90px;max-width:100%;display:block}
+@media print{body{background:#fff;padding:0}body::before{display:none}.noprint{display:none!important}.doc{border:0;margin:0;padding:0}}
+</style></head><body><div id="app"></div><noscript><p style="padding:20px;font:18px sans-serif" dir="auto">This checklist needs JavaScript. If you can read this, the file was opened in a preview that blocks scripts (Files preview, Mail or WhatsApp viewer). Open it in Safari or Chrome instead.<br><br>הקובץ נפתח בתצוגה מקדימה שחוסמת סקריפטים. יש לפתוח אותו בדפדפן (Safari או Chrome).</p></noscript>
+<script>
+window.addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='padding:12px;margin:12px;background:#fbe7e3;color:#8a1c0c;border-radius:8px;font:14px sans-serif';d.textContent='Error: '+e.message;document.body.insertBefore(d,document.body.firstChild)});
+const D=[["בטן","","מסכות עניים ואף + פילטרים","","אחורי/ימין/תחתון"],["בטן","","מסכת הצתות","","אחורי/ימין/תחתון"],["בטן","","מסכות חצי פנים וfull face + פילטרים","","אחורי/ימין/תחתון"],["בטן","תיק ט.א גופה","שקפים","","ימין/עליון"],["בטן","תיק ט.א גופה","מדבקות גופה","","ימין/עליון"],["בטן","תיק ט.א גופה","מברשות","","ימין/עליון"],["בטן","תיק ט.א גופה","אבקה שחורה","","ימין/עליון"],["בטן","","גלאי מתכות","","אחורי/ מדף עליון"],["בטן","","בטריה לרחפן DJI","","אחורי/ מדף עליון"],["בטן","","מד פחממנים","","אחורי/ימין/תחתון"],["בטן","","אפודי מגן","","אחורי/רצפה"],["בטן","","קסדות לחימה","","אחורי/רצפה"],["בטן","פליקן מלווקי","מברגה","","אחורי/רצפה"],["בטן","פליקן מלווקי","מסור חרב","","אחורי/רצפה"],["בטן","פליקן מלווקי","מולטיטול","","אחורי/רצפה"],["בטן","פליקן מלווקי","משחזת זווית","","אחורי/רצפה"],["בטן","פליקן מלווקי","סט ביטים ומקדחים","","אחורי/רצפה"],["בטן","פליקן מלווקי","סט מסוריות חרב","","אחורי/רצפה"],["בטן","פליקן מלווקי","דיסק חיתוך","","אחורי/רצפה"],["בטן","פליקן מלווקי","משטח שיוף משולש","","אחורי/רצפה"],["בטן","פליקן מלווקי","מפתח למשחזה","","אחורי/רצפה"],["בטן","פליקן מלווקי","כפפות עבודה","","אחורי/רצפה"],["בטן","פליקן מלווקי","משקפי מגן","","אחורי/רצפה"],["בטן","פליקן מלווקי","אטמי אוזניים","","אחורי/רצפה"],["בטן","פליקן רחפן","רחפן","בדיקת סוללה","אחורי/רצפה"],["בטן","","קסדות בטיחות X3","","אחורי/שמאל/תחתון"],["בטן","","מגפיים X2","","אחורי/שמאל/תחתון"],["בטן","","משקפי מגן","","אחורי/שמאל/תחתון"],["בטן","","מסכות עניים ואף + פילטרים","","אחורי/שמאל/תחתון"],["בטן","","כפפות עבודה","","אחורי/שמאל/תחתון"],["בטן","","מייבש שיער","","אחורי/שמאל/תחתון"],["בטן","תיק בד","בד שחור לבלוסטאר","","ימין/עליון/אחורי"],["בטן","","חצובה למצלמה","","ימין/קדמי"],["בטן","","חצובה לסורק","","ימין/קדמי"],["בטן","","חצובה ל-Insta 360","","ימין/קדמי"],["בטן","","קרטונים גדולים","","ימין/רצפה"],["בטן","","נייר סופג","","כנף דלת ימין"],["בטן","","כפפות XL, L, M","","כנף דלת שמאל"],["בטן","","סבון ספטול","","כנף דלת שמאל"],["בטן","","ג'ריקן מים","לוודא כמות","כנף דלת שמאל"],["בטן","","אקונומיקה","","קדמי/ימין/תחתון"],["בטן","","אמבט לאקונומיקה","","קדמי/ימין/תחתון"],["בטן","","לום","","קדמי/ימין/תחתון"],["בטן","","שקיות זבל","","קדמי/ימין/תחתון"],["בטן","תיק בד מילווקי","ערכת תאורה + 3 סוללות","בדיקת סוללה","קדמי/ימין/תחתון"],["בטן","","פנסים מרובעים","בדיקת סוללה","קדמי/שמאל"],["בטן","","גליל נייר חום","","קדמי/שמאל"],["בטן","תיק חוקר זירה","טפטים לעקבות נעליים דו-מימד","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","טפט ג'ל לעקבות נעל","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","מברשות","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","אבקה שחורה","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","אבקה לבנה","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","אבקה מגנטית","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","מברשות","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","אפליקטורים","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","מעתקים","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","סלוטייפ צר","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","סלוטייפ רחב","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","מדבקות ט.א","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","קנ\"מ","","קדמי/שמאל/תחתון"],["בטן","תיק חוקר זירה","קנ\"מ דמקה","","קדמי/שמאל/תחתון"],["בטן","","ארגז מוצגים X 2","","שמאל/רצפה"],["כנף ימין","פליקן אריזות","שקיות נשק ארוך X 2","","ימין/אמצעי"],["כנף ימין","","ערכת שרידי ירי חשוד X 3","","שמאל/עליון"],["כנף ימין","","ערכת שרידי ירי רכב X 3","","שמאל/עליון"],["כנף ימין","","מסכות אבק","","שמאל/עליון"],["כנף ימין","","מיכל SPR","","תאים פתוחים"],["כנף ימין","","קרטונים בינוניים","","דופן הכנף"],["כנף ימין","","קרטונים קטנים","","דופן הכנף"],["כנף ימין","פליקן אריזות","מעטפות L","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","מעטפות מטושים","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","מעטפות XL","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","מעטפות S","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","שקיות מטניר XL","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","שקיות מטניר L","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","שקיות מטניר M","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","שקיות מטניר S","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","שקיות שקופות בגדלים שונים (שקיות צלף/ניילון)","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","קלמרים X 2","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","אזיקונים","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","סרט משטרתי צהוב","","ימין/אמצעי"],["כנף ימין","פליקן אריזות","צמידים ומדבקות לגופות X 2","","ימין/אמצעי"],["כנף ימין","פליקן סורק","סורק Faro","בדיקת סוללה","ימין/עליון"],["כנף ימין","פליקן ערכות שדה","מטושים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מחורר מטושים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מעטפות למטושים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","הקסגון (בופר + קסטות)","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מים סטריליים X 5","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","סקלפלים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מגבוני אלכוהול","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","צלחות פטרי","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מבחנות אפנדורף","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","פרו-טרייס ספריי","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","טושים דקים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","טושים עבים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","טושי-חבלה","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","סכין יפנית","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מספריים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מראה טלסקופית","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מטר","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","קנ\"מים חד\"פ","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","קנ\"מים מגנטיים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","פינצטות חד\"פ","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","גירים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מעמד לתרמילים","","ימין/תחתון"],["כנף ימין","פליקן ערכות שדה","מט\"ל + סוללות AAA","","ימין/תחתון"],["כנף ימין","","אמידו שחור","","מדפים פתוחים"],["כנף ימין","","סולפה","","מדפים פתוחים"],["כנף ימין","","מרססים X 3","","מדפים פתוחים"],["כנף ימין","","גבס דנטלי X 3","","מדפים פתוחים"],["כנף ימין","","מסגרת ליציקת גבס","","מדפים פתוחים"],["כנף ימין","","ספריי נינהדרין","","מדפים פתוחים"],["כנף ימין","","WETWOP שחור ולבן","","מדפים פתוחים"],["כנף ימין","פליקן אינסטה","מצלמת Insta 360","בדיקת סוללה","שמאל/אמצעי"],["כנף ימין","תיק קונוסים","קונוסים צהובים","","שמאל/עליון"],["כנף ימין","תיק קונוסים","קונוסים חד\"פ","","שמאל/עליון"],["כנף ימין","פליקן צילום","מצלמה D7500 - סוללה בפנים","בדיקת סוללה","שמאל/תחתון"],["כנף ימין","פליקן צילום","שלט (מחובר למצלמה)","","שמאל/תחתון"],["כנף ימין","פליקן צילום","מצלמה D7100 - סוללה בפנים","בדיקת סוללה","שמאל/תחתון"],["כנף ימין","פליקן צילום","שתי סוללות ספייר למצלמה","בדיקת סוללה","שמאל/תחתון"],["כנף ימין","פליקן צילום","מבזק","","שמאל/תחתון"],["כנף ימין","פליקן צילום","כבל סנכרון למבזק","","שמאל/תחתון"],["כנף ימין","פליקן צילום","סוללות אצבע (AA)","","שמאל/תחתון"],["כנף ימין","פליקן צילום","עדשת מאקרו","","שמאל/תחתון"],["כנף ימין","פליקן צילום","כבל העברת נתונים","","שמאל/תחתון"],["כנף ימין","פליקן צילום","כרטיס זכרון","","שמאל/תחתון"],["כנף ימין","פליקן צילום","סוללת כפתור לשלט","","שמאל/תחתון"],["כנף ימין","פליקן צילום","פלס","","שמאל/תחתון"],["כנף ימין","פליקן צילום","קנ\"מים חד\"פ","","שמאל/תחתון"],["כנף ימין","פליקן צילום","קנ\"מ L","","שמאל/תחתון"],["כנף ימין","פליקן צילום","קנ\"מים לט\"א","דמקה","שמאל/תחתון"],["כנף שמאל","","קרטונים גדולים","","דופן הכנף"],["כנף שמאל","","כפכפים לחשוד X 3","","דופן הכנף"],["כנף שמאל","פליקן ירי","חוטים לשחזור קווי ירי","","ימין/תחתון"],["כנף שמאל","פליקן ירי","טפטים לקביעת מרחקי ירי","","ימין/תחתון"],["כנף שמאל","פליקן ירי","ניירות A4 ועפרונות","(אינדיקציה לקביעת חורי כניסה/יציאה)","ימין/תחתון"],["כנף שמאל","פליקן ירי","לייזר + סוללות אצבע","","ימין/תחתון"],["כנף שמאל","פליקן ירי","מחוגות ופלס","","ימין/תחתון"],["כנף שמאל","פליקן ירי","ספריי עשן (לראיית לייזר)","","ימין/תחתון"],["כנף שמאל","פליקן ירי","מוטות לשחזור קווי ירי","","ימין/תחתון"],["כנף שמאל","","ערדליים","","תאים פתוחים"],["כנף שמאל","","חליפות מיגון","","תאים פתוחים"],["כנף שמאל","","כפפות XL","","תאים פתוחים"],["כנף שמאל","","כפפות L","","תאים פתוחים"],["כנף שמאל","","כפפות M","","תאים פתוחים"],["כנף שמאל","","את חפירה","","תאים פתוחים"],["כנף שמאל","מזוודת BTK","ערכת BTK מלאה","(בקבוקונים + ניירות)","תאים פתוחים"],["כנף שמאל","פליקן פולילייט","פולילייט + 2 סוללות","בדיקת סוללה","ימין/אמצעי"],["כנף שמאל","פליקן שיחזור","מצלמת וידיאו + סוללות (גדולה ושתי קטנות)","בדיקת סוללה","ימין/עליון"],["כנף שמאל","פליקן שיחזור","כרטיס זכרון","(בתוך המצלמה + ספייר)","ימין/עליון"],["כנף שמאל","פליקן שיחזור","שני מיקרופוני דש ומשדר","בדיקת סוללה","ימין/עליון"],["כנף שמאל","פליקן שיחזור","מיקרופון ידני","","ימין/עליון"],["כנף שמאל","פליקן שיחזור","אוזניות","","ימין/עליון"],["כנף שמאל","פליקן שיחזור","קורא כרטיסים","","ימין/עליון"],["כנף שמאל","פליקן שיחזור","תאורה למצלמה","","ימין/עליון"],["כנף שמאל","פליקן שיחזור","סוללות אצבע לתאורה למצלמה","לא לחבר","ימין/עליון"],["כנף שמאל","פליקן שיחזור","מטען נייד (Power Bank)","בדיקת סוללה","ימין/עליון"],["כנף שמאל","פליקן שיחזור","אביזרים לשחזור (סכינים, אקדח)","","ימין/עליון"],["כנף שמאל","פליקן כלי עבודה","תרסיס WD-40","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","כפפות עבודה","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","משקפי מגן","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","את חפירה מתקפל","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","מפתחות רינג-פתוח גדלים שונים","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","מפתחות שוודיים 2","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","מפתח גלגל (L)","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","T  מפתחות בוקסה בצורת","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","סט מפתחות אלן מתקפל","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","מברגים שטוחים ופילפס גדלים שונים","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","צבתות","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","צבת נעילה: 2","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","מזמרת פח","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","מספרי ברזל (קטר)","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","מספריים","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","פטיש כבד","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","אזמל עם מגן יד","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","אזמל שטוח גדול","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","כלי פירוק חיפויים","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","איסוף מגנטי גמיש","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","איסוף מגנטי טלסקופי","","שמאל/תחתון"],["כנף שמאל","פליקן כלי עבודה","לום","","שמאל/תחתון"],["כנף שמאל","מזוודת הצתות","פד עין","","תאים פתוחים/עליון"],["כנף שמאל","מזוודת הצתות","מקלות צמר גפן","","תאים פתוחים/עליון"],["כנף שמאל","מזוודת הצתות","שקיות צלף","","תאים פתוחים/עליון"],["כנף שמאל","מזוודת הצתות","פיפטות פסטר","","תאים פתוחים/עליון"],["כנף שמאל","מזוודת הצתות","בקבוקונים","","תאים פתוחים/עליון"],["קבינה","","אייפד + מטען","בדיקת סוללה",""],["קבינה","","מטף כיבוי אש","תחת מושב שמאל קדמי",""],["קבינה","כוך הטענה","פנסי סריקה X 3","לוודא כמות",""],["קבינה","מקרר","בלו-סטאר","",""],["קבינה","מקרר","בקבוקי מים לשתיה","",""],["קבינה","","בוסטר התנעה","דלת ימין",""],["קבינה","מקרר","חטיפים","",""]];
+const steps=[],idx={},locs=[];
+D.forEach((r,i)=>{const g=(r[0]==="בטן"&&!r[1]);const k=r[0]+"|"+r[1]+"|"+(g?"":r[4]);if(!(k in idx)){idx[k]=steps.length;steps.push({loc:r[0],bag:r[1],shelf:g?"":r[4],items:[]})}steps[idx[k]].items.push(i)});
+steps.forEach((s,n)=>{let L=locs.find(l=>l.name===s.loc);if(!L){L={name:s.loc,steps:[]};locs.push(L)}L.steps.push(n)});
+locs.forEach(L=>L.steps.sort((a,b)=>(steps[a].bag?1:0)-(steps[b].bag?1:0)||a-b));
+const stepOf=[];steps.forEach((s,n)=>s.items.forEach(i=>stepOf[i]=n));
+let sg=0;D.forEach(r=>{for(const ch of r.join('|'))sg=(sg*31+ch.charCodeAt(0))|0});const KEY='veh_chk_'+sg;
+let S={},R={name:"",comments:"",time:"",sig:""};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}");R=Object.assign(R,JSON.parse(localStorage.getItem("veh_rep")||"{}"))}catch(e){}
+let view="home";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveR=()=>{try{localStorage.setItem("veh_rep",JSON.stringify(R))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bagBase=s=>s.bag||"פריטים בתפזורת";
+const bagName=s=>bagBase(s)+(s.shelf?" · "+s.shelf:"");
+const cnt=st=>st.items.filter(i=>S[i]).length;
+const locCnt=L=>L.steps.reduce((a,n)=>a+cnt(steps[n]),0);
+const locTot=L=>L.steps.reduce((a,n)=>a+steps[n].items.length,0);
+const missN=st=>st.items.filter(i=>S[i]===2).length;
+const badge=n=>n?`<b class="mb">✗ ${n} missing</b>`:"";
+const okN=st=>st.items.filter(i=>S[i]===1).length;
+const isBat=r=>(r[3]||'').indexOf('סוללה')>-1;
+function setB(i){S['b'+i]=S['b'+i]?0:1;save();render(true)}
+const okb=n=>n?`<b class="ob">✓ ${n} OK</b>`:"";
+const app=document.getElementById("app");
+let cd=0,pend=null;
+const dep=v=>v==='home'?0:(v==='rep'||(typeof v==='string'&&v.startsWith('loc:')))?1:2;
+function go(v){const nd=dep(v);
+ if(nd<cd){pend=v;history.go(nd-cd);setTimeout(()=>{if(pend!==null){view=pend;pend=null;cd=nd;try{history.replaceState({v:view,d:cd},'')}catch(e){}render();window.scrollTo(0,0)}},200);return}
+ view=v;try{nd>cd?history.pushState({v:v,d:nd},''):history.replaceState({v:v,d:nd},'')}catch(e){}cd=nd;render();window.scrollTo(0,0)}
+window.onpopstate=e=>{const s=e.state;if(pend!==null){view=pend;pend=null;cd=dep(view);try{history.replaceState({v:view,d:cd},'')}catch(x){}}else{view=(s&&s.v!==undefined)?s.v:'home';cd=(s&&s.d)||dep(view)}render();window.scrollTo(0,0)};
+try{history.replaceState({v:'home',d:0},'')}catch(e){}
+function set(i,v){S[i]=S[i]===v?0:v;save();render(true)}
+function allOk(n){steps[n].items.forEach(i=>{if(!S[i])S[i]=1});save();render(true)}
+function render(keep){const y=window.scrollY;
+ if(view==="home")home();else if(view==="rep")rep();else if(view==="doc")doc();else if(typeof view==="string"&&view.startsWith("loc:"))locView(+view.slice(4));else step(view);
+ if(keep)window.scrollTo(0,y)}
+let Q='';
+const FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+function norm(s){return String(s).toLowerCase().replace(/[\u0591-\u05c7]/g,'').replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/["'״׳`´.,()+\/\\\-–_:;!?]/g,' ').replace(/\s+/g,' ').trim()}
+function stem(w){let b=w;if(b.length>=5)b=b.replace(/(ימ|ות)$/,'');if(b.length>=4)b=b.replace(/ה$/,'');return b}
+function forms(w){const o=[w],b=stem(w);if(b!==w)o.push(b);if(w.length>=5&&'הובלמשכ'.indexOf(w[0])>-1){const c=stem(w.slice(1));if(c.length>=3&&o.indexOf(c)<0)o.push(c)}return o}
+const sk=s=>s.replace(/[וי]/g,'');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;const d=[];for(let i=0;i<=m;i++)d[i]=[i];for(let j=1;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function tsc(qf,tf,fuzzy){let best=0;
+ for(const q of qf)for(const t of tf){let s=0;
+  if(q===t)s=100;
+  else if(q.length>=4&&sk(q)===sk(t))s=92;
+  else if(q.length>=2&&t.startsWith(q))s=70+25*q.length/t.length;
+  else if(q.length>=3&&t.includes(q))s=62;
+  else if(fuzzy&&q.length>=4&&Math.abs(q.length-t.length)<=2){const d=lev(q,t);if(d<=(q.length>=7?2:1))s=72-14*d}
+  if(s>best)best=s}
+ return best}
+const IDX=D.map(r=>{const tk=[];const add=(txt,wt)=>norm(txt).split(' ').forEach(w=>{if(w)tk.push({f:forms(w),wt})});add(r[2],1);add(r[3],.6);add(r[1]||'פריטים בתפזורת',.6);add(r[4],.5);add(r[0],.5);return tk});
+const VOC=new Map();
+D.forEach(r=>[r[2],r[1],r[3],r[0],r[4]].forEach(t=>String(t).split(/[\s,()+\/"״'\-]+/).forEach(w=>{const n=norm(w);if(n.length>=2&&n.indexOf(' ')<0&&!/^\d+$/.test(n)){const o=VOC.get(n);if(o)o.c++;else VOC.set(n,{k:n,w:w.replace(/[.,]/g,''),c:1,f:forms(n)})}})));
+const VOCF=[...VOC.values()];
+function searchItems(q){const nq=norm(q);if(!nq)return[];const qt=nq.split(' ').map(w=>({w:w,f:forms(w)})),out=[];
+ D.forEach((r,i)=>{let tot=0,ok=true;for(const t of qt){let b=0;for(const k of IDX[i]){const sc=tsc(t.f,k.f,true)*k.wt;if(sc>b)b=sc}if(b<45){ok=false;break}tot+=b}
+  if(ok){let sc=tot/qt.length;const nn=norm(r[2]);if(nn.indexOf(nq)>-1)sc+=20;if(nn.indexOf(nq)===0)sc+=10;out.push([sc,i])}});
+ out.sort((a,b)=>b[0]-a[0]||a[1]-b[1]);return out.map(x=>x[1])}
+function suggest(q){const out=[];let changed=false;
+ for(const w of q.trim().split(/\s+/)){const n=norm(w);if(n.length<3||n.indexOf(' ')>-1){out.push(w);continue}
+  const f=forms(n);let known=false;
+  for(const v of VOCF){if(tsc(f,v.f,false)>=62){known=true;break}}
+  if(known){out.push(w);continue}
+  let best=null,bd=9,bf=9;const allow=n.length>=6?2:1;
+  for(const v of VOCF){if(Math.abs(v.k.length-n.length)>2)continue;let d=9;for(const a of f)for(const b of v.f){const x=lev(a,b);if(x<d)d=x}
+   const df=lev(n,v.k);if(d<bd||(d===bd&&(df<bf||(df===bf&&v.c>best.c)))){bd=d;bf=df;best=v}}
+  if(best&&bd<=allow){out.push(best.w);changed=true}else out.push(w)}
+ return changed?out.join(' '):''}
+function results(q){
+ const R=searchItems(q),sg=suggest(q);let h='';
+ if(sg)h+=`<div class="dym">Did you mean <button class="link" dir="auto" data-q="${esc(sg)}" onclick="setQ(this.dataset.q)">${esc(sg)}</button>?</div>`;
+ if(!R.length)return h+`<div class="dym">No items found.</div>`;
+ h+=`<div class="loc">${R.length} result${R.length>1?'s':''}</div>`;
+ R.slice(0,60).forEach(i=>{const r=D[i],st=steps[stepOf[i]],v=S[i]||0;
+  h+=`<button class="hit" onclick="openHit(${i})"><span style="flex:1"><span class="hn" dir="auto">${esc(r[2])}</span>${r[3]&&!isBat(r)?` <span class="tag" dir="auto">${esc(r[3])}</span>`:''}${isBat(r)?' 🔋':''}<span class="hs" dir="auto">${esc(st.loc)} · ${esc(bagBase(st))}</span>${r[4]?`<span class="hs" dir="auto">${esc(r[4])}</span>`:''}</span><b style="color:${v===1?'var(--ok)':v===2?'var(--bad)':'var(--mut)'}">${v===1?'✓':v===2?'✗':'○'}</b></button>`});
+ if(R.length>60)h+=`<div class="dym">Showing the first 60. Type more to narrow it down.</div>`;
+ return h}
+function setQ(v){Q=v;const e=document.getElementById('q');if(e)e.value=v;main()}
+function openHit(i){const n=stepOf[i],k=locs.findIndex(l=>l.name===steps[n].loc);go('loc:'+k);go(n);
+ setTimeout(()=>{const el=document.getElementById('it'+i);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash')}},80)}
+function home(){
+ const tot=D.length,done=D.filter((_,i)=>S[i]).length;
+ app.innerHTML=`<div class="top"><small>Vehicle equipment check</small><h1>${done} / ${tot} checked</h1><div class="bar"><i style="width:${done/tot*100}%"></i></div><input id="q" class="sb" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search items…" dir="auto" value="${esc(Q)}" oninput="Q=this.value;main()"></div><div id="main"></div>`;
+ main()}
+function main(){
+ const el=document.getElementById('main');if(!el)return;
+ if(Q.trim()){el.innerHTML=results(Q);return}
+ let h=`<div class="loc">Locations</div>`;
+ locs.forEach((L,k)=>{const c=locCnt(L),t=locTot(L);h+=`<button class="st ${c===t?"done":""}" onclick="openLoc(${k})"><span dir="auto">${esc(L.name)}</span><em>${okb(L.steps.reduce((a,n)=>a+okN(steps[n]),0))}${badge(L.steps.reduce((a,n)=>a+missN(steps[n]),0))}${c}/${t}</em></button>`});
+ h+=`<div class="acts"><button class="p main" onclick="go('rep')">Report &amp; signature</button></div>`;
+ el.innerHTML=h}
+function openLoc(k){go("loc:"+k)}
+function locView(k){const L=locs[k],c=locCnt(L),t=locTot(L);
+ let h=`<div class="top"><small>Location</small><h1 dir="auto">${esc(L.name)}</h1><div class="bar"><i style="width:${c/t*100}%"></i></div></div><div class="loc">Suitcases</div>`;
+ L.steps.forEach(n=>{const s=steps[n],q=cnt(s);h+=`<button class="st ${q===s.items.length?"done":""}" onclick="go(${n})"><span><span dir="auto">${esc(bagBase(s))}</span>${s.shelf?`<span class="sh" dir="auto">${esc(s.shelf)}</span>`:""}</span><em>${okb(okN(s))}${badge(missN(s))}${q}/${s.items.length}</em></button>`});
+ h+=`<div class="nav"><button class="p" onclick="go('home')">‹ Locations</button></div>`;
+ app.innerHTML=h}
+function step(n){
+ const st=steps[n],L=locs.find(l=>l.name===st.loc),p=L.steps.indexOf(n),c=cnt(st);
+ let h=`<div class="top"><small dir="auto">${esc(st.loc)} · ${p+1}/${L.steps.length}</small><select onchange="go(+this.value,true)">${L.steps.map(m=>`<option value="${m}" ${m===n?"selected":""}>${esc(bagName(steps[m]))} (${cnt(steps[m])}/${steps[m].items.length})</option>`).join("")}</select>${st.shelf?`<span class="sh" dir="auto">${esc(st.shelf)}</span>`:""}<div class="bar"><i style="width:${c/st.items.length*100}%"></i></div><button class="link" onclick="allOk(${n})">Mark all OK</button></div>`;
+ st.items.forEach(i=>{const r=D[i],v=S[i]||0;
+ h+=`<div class="row s${v}" id="it${i}"><div class="nm" dir="auto">${esc(r[2])}${r[3]&&!isBat(r)?` <span class="tag" dir="auto">${esc(r[3])}</span>`:""}${!st.shelf&&r[4]?`<span class="sh" dir="auto">${esc(r[4])}</span>`:""}</div><button class="b y ${v===1?"on":""}" aria-label="OK" onclick="set(${i},1)">✓</button><button class="b n ${v===2?"on":""}" aria-label="Missing" onclick="set(${i},2)">✗</button></div>${isBat(r)?`<button class="bt ${S['b'+i]?'on':''}" onclick="setB(${i})"><span class="bx">${S['b'+i]?'✓':''}</span><span dir="auto">🔋 סוללה מלאה</span></button>`:''}`});
+ const last=p===L.steps.length-1;
+ h+=`<div class="nav"><button class="p" onclick="go('loc:${locs.indexOf(L)}',true)">‹ Suitcases</button><button class="p sm" ${p?"":"disabled"} onclick="go(${L.steps[p-1]},true)" aria-label="Previous">‹</button><button class="p main" onclick="${last?`go('loc:${locs.indexOf(L)}',true)`:`go(${L.steps[p+1]},true)`}">${last?"Done ✓":"Next ›"}</button></div>`;
+ app.innerHTML=h}
+function report(){let ok=0,miss=0,un=0,g=[];
+ steps.forEach(st=>{const m=st.items.filter(i=>S[i]===2),u=st.items.filter(i=>!S[i]);ok+=st.items.filter(i=>S[i]===1).length;miss+=m.length;un+=u.length;if(m.length||u.length)g.push({st,m,u})});
+ const bt=D.map((_,i)=>i).filter(i=>isBat(D[i])&&!S['b'+i]);return{ok,miss,un,g,bt}}
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function when(){const d=new Date(R.time);return isNaN(d)?"":d.toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}
+function rep(){
+ if(!R.time){R.time=nowLocal();saveR()}
+ const X=report();
+ let h=`<div class="top"><small>Vehicle equipment check</small><h1>Report</h1></div><div class="sum"><div><b style="color:var(--ok)">${X.ok}</b>OK</div><div><b style="color:var(--bad)">${X.miss}</b>Missing</div><div><b>${X.un}</b>Unchecked</div></div>`;
+ X.g.forEach(t=>{h+=`<div class="miss"><h3 dir="auto">${esc(t.st.loc)} / ${esc(bagName(t.st))}</h3>`;t.m.forEach(i=>h+=`<div dir="auto">✗ ${esc(D[i][2])}</div>`);t.u.forEach(i=>h+=`<div dir="auto" style="color:var(--mut)">? ${esc(D[i][2])}</div>`);h+=`</div>`});
+ h+=`<div class="fm"><label>Checked by (name)</label><input value="${esc(R.name)}" oninput="R.name=this.value;saveR()" autocomplete="name"><label>Date &amp; time of check</label><input type="datetime-local" value="${esc(R.time)}" oninput="R.time=this.value;saveR()"><label>Comments</label><textarea dir="auto" oninput="R.comments=this.value;saveR()">${esc(R.comments)}</textarea><label>Signature <button class="link" onclick="clearPad()">Clear</button></label><canvas id="pad"></canvas></div>
+ <div class="acts"><button class="p" onclick="go('home')">‹ Locations</button><button class="p main" onclick="mkDoc()">Create signed report</button></div><div class="acts"><button class="p" onclick="resetAll()">Start new check</button></div>`;
+ app.innerHTML=h;initPad()}
+function initPad(){const c=document.getElementById("pad");if(!c)return;
+ const r=c.getBoundingClientRect(),k=window.devicePixelRatio||1;c.width=r.width*k;c.height=r.height*k;
+ const x=c.getContext("2d");x.scale(k,k);x.lineWidth=2.5;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#111";
+ if(R.sig){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src=R.sig}
+ let d=false;const P=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ c.onpointerdown=e=>{d=true;c.setPointerCapture(e.pointerId);const[a,b]=P(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke()};
+ c.onpointermove=e=>{if(!d)return;const[a,b]=P(e);x.lineTo(a,b);x.stroke()};
+ c.onpointerup=c.onpointercancel=()=>{if(d){d=false;R.sig=c.toDataURL("image/png");saveR()}}}
+function clearPad(){const c=document.getElementById("pad");if(c)c.getContext("2d").clearRect(0,0,c.width,c.height);R.sig="";saveR()}
+function mkDoc(){if(!R.name.trim()){alert("Please enter the name of the person who did the check");return}
+ if(!R.sig){alert("Please sign in the signature box");return}go("doc")}
+const nl=s=>esc(s).replace(/\n/g,"<br>");
+function doc(){
+ const X=report();
+ let h=`<div class="doc"><h2 dir="auto">${TITLE}</h2><table><tr><td>Date &amp; time</td><td>${esc(when())}</td></tr><tr><td>Checked by</td><td dir="auto">${esc(R.name)}</td></tr><tr><td>Result</td><td>${X.ok} OK · ${X.miss} missing · ${X.un} not checked</td></tr></table>`;
+ const sec=(t,key)=>{const a=X.g.filter(g=>g[key].length);h+=`<h3>${t}</h3>`;if(!a.length)h+=`<div class="it">None</div>`;a.forEach(g=>{h+=`<div class="it" dir="auto"><b>${esc(g.st.loc)} / ${esc(bagName(g.st))}</b></div>`;g[key].forEach(i=>h+=`<div class="it" dir="auto">• ${esc(D[i][2])}</div>`)})};
+ sec("Missing items","m");if(X.un)sec("Not checked","u");if(X.bt.length){h+=`<h3>Battery not confirmed full</h3>`;X.bt.forEach(i=>h+=`<div class="it" dir="auto">• ${esc(D[i][2])}</div>`)}
+ h+=`<h3>Comments</h3><div class="it" dir="auto">${R.comments.trim()?nl(R.comments):"—"}</div><h3>Signature</h3><img src="${R.sig}" alt="signature"></div>
+ <div class="acts noprint"><button class="p" onclick="go('rep',true)">‹ Edit</button><button class="p main" onclick="sharePdf()">Share PDF</button></div><div class="acts noprint"><button class="p" onclick="printDoc()">Save PDF</button><button class="p" onclick="shareR()">Share text</button><button class="p" onclick="copyR()">Copy text</button></div>`;
+ app.innerHTML=h}
+function txt(){const X=report();let t=TITLE+"\nDate & time: "+when()+"\nChecked by: "+R.name+"\nResult: "+X.ok+" OK, "+X.miss+" missing, "+X.un+" not checked\n";
+ const sec=(n,k)=>{t+="\n"+n+"\n";let any=false;X.g.forEach(g=>{if(g[k].length){any=true;t+=g.st.loc+" / "+bagName(g.st)+"\n";g[k].forEach(i=>t+=" - "+D[i][2]+"\n")}});if(!any)t+=" None\n"};
+ sec("MISSING","m");if(X.un)sec("NOT CHECKED","u");if(X.bt.length){t+="\nBATTERY NOT CONFIRMED FULL\n";X.bt.forEach(i=>t+=" - "+D[i][2]+"\n")}t+="\nComments: "+(R.comments.trim()||"-")+"\nSigned: "+R.name;return t}
+function copyR(){const t=txt();try{navigator.clipboard.writeText(t).then(()=>alert("Copied"),()=>alert(t))}catch(e){alert(t)}}
+function shareR(){const t=txt();try{if(navigator.share){navigator.share({title:TITLE,text:t}).catch(()=>{})}else copyR()}catch(e){copyR()}}
+const TITLE='דוח בדיקת ציוד סוואנה דרום';
+const fname=()=>TITLE+' '+(R.time||nowLocal()).slice(0,10)+'.pdf';
+function printDoc(){const t=document.title;document.title=fname().replace(/\.pdf$/,'');window.print();setTimeout(()=>{document.title=t},1500)}
+async function mkPdf(){
+const W=1240,H=1754,M=90,LH=46,F='Arial, Roboto, sans-serif',pages=[];let c,x,y;
+const np=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111';x.textBaseline='top';y=M;pages.push(c)};
+np();
+const draw=(s,font,ind)=>{x.font=font;const rtl=/[\u0590-\u05ff]/.test(s.replace(/^[\s•\-]+/,'').charAt(0));const mw=W-2*M-ind,out=[];let ln='';
+for(const w of s.split(' ')){const t=ln?ln+' '+w:w;if(ln&&x.measureText(t).width>mw){out.push(ln);ln=w}else ln=t}out.push(ln);
+for(const o of out){if(y+LH>H-M)np();x.font=font;x.direction=rtl?'rtl':'ltr';x.textAlign=rtl?'right':'left';x.fillText(o,rtl?W-M-ind:M+ind,y);y+=LH}};
+txt().split('\n').forEach((s,k)=>{if(!s.trim()){y+=18;return}
+if(k===0)draw(s,'bold 46px '+F,0);else if(/^[A-Z ]+$/.test(s))draw(s,'bold 32px '+F,0);else if(s.startsWith(' - '))draw('• '+s.slice(3),'28px '+F,30);else if(s.indexOf(' / ')>-1&&!/^[A-Za-z]/.test(s))draw(s,'bold 28px '+F,0);else draw(s,'28px '+F,0)});
+await new Promise(r=>{const im=new Image();im.onload=()=>{const h=150,w=Math.min(520,im.width*h/im.height);if(y+h+90>H-M)np();y+=20;x.font='bold 28px '+F;x.direction='ltr';x.textAlign='left';x.fillText('Signature:',M,y);y+=LH;x.drawImage(im,M,y,w,h);r()};im.onerror=r;im.src=R.sig});
+const jp=pages.map(p=>{const b=atob(p.toDataURL('image/jpeg',0.85).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u});
+const N=pages.length,enc=new TextEncoder(),parts=[],offs=[];let off=0;
+const put=d=>{const u=typeof d==='string'?enc.encode(d):d;parts.push(u);off+=u.length};
+const obj=(n,fn)=>{offs[n]=off;put(n+' 0 obj\n');fn();put('\nendobj\n')};
+put('%PDF-1.4\n');
+obj(1,()=>put('<</Type/Catalog/Pages 2 0 R>>'));
+obj(2,()=>put('<</Type/Pages/Count '+N+'/Kids['+pages.map((_,k)=>(3+3*k)+' 0 R').join(' ')+']>>'));
+pages.forEach((_,k)=>{const cs='q 595 0 0 842 0 0 cm /Im0 Do Q';
+obj(3+3*k,()=>put('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 '+(5+3*k)+' 0 R>>>>/Contents '+(4+3*k)+' 0 R>>'));
+obj(4+3*k,()=>put('<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream'));
+obj(5+3*k,()=>{put('<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jp[k].length+'>>\nstream\n');put(jp[k]);put('\nendstream')})});
+const xr=off,tot=3+3*N;put('xref\n0 '+tot+'\n0000000000 65535 f \n');
+for(let n=1;n<tot;n++)put(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+put('trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+return new File(parts,fname(),{type:'application/pdf'})}
+async function sharePdf(){try{const f=await mkPdf();
+if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:TITLE})}
+else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();alert('Sharing files is not supported here, so the PDF was downloaded instead.')}}
+catch(e){if(e&&e.name==='AbortError')return;alert('Could not share the PDF: '+e)}}
+let tx=0,ty=0,tt=0,tok=false;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();tok=e.touches.length===1&&!e.target.closest('input,textarea,select,canvas')},{passive:true});
+document.addEventListener('touchend',e=>{if(!tok)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-tt>700)return;swipe(dx<0?1:-1)},{passive:true});
+function swipe(d){
+ if(typeof view==='number'){const st=steps[view],L=locs.find(l=>l.name===st.loc),p=L.steps.indexOf(view)+d;if(p>=0&&p<L.steps.length)go(L.steps[p],true)}
+ else if(typeof view==='string'&&view.startsWith('loc:')){const k=+view.slice(4)+d;if(k>=0&&k<locs.length)go('loc:'+k,true)}}
+function resetAll(){if(confirm("Clear all marks, comments and signature, and start a new check?")){S={};R.comments="";R.sig="";R.time="";save();saveR();go("home",true)}}
+render();
+
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script></body></html>
