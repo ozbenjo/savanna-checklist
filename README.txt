@@ -1,1 +1,2 @@
-Upload ALL the files in this folder (index.html, manifest.webmanifest, sw.js, three PNG icons) to your web host. Keep index.html as the main page.
+Files: index.html (app), data.js (item list, built from equipment.xlsx), equipment.xlsx (your list), build_data.py + build.yml (automatic update), manifest/sw/icons (install + offline).
+To update the list: upload a new file named equipment.xlsx to the repository.
